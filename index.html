@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Term Insurance — A Simple Guide to Protecting Your Family's Future</title>
+<style>
+  :root{
+    --ink:#12261f;
+    --paper:#f2ede2;
+    --paper-deep:#e8e0cf;
+    --gold:#b8863b;
+    --gold-light:#d9ac66;
+    --evergreen:#1c3b30;
+    --evergreen-soft:#294f41;
+    --line: rgba(18,38,31,0.18);
+    --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans Pro', 'Segoe UI', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  @font-face{
+    font-family:'Fraunces';
+    src: local('Georgia');
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  img{max-width:100%;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 6vw;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    background:rgba(242,237,226,0.92);
+    backdrop-filter: blur(6px);
+    z-index:50;
+  }
+  .brand{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand .mark{
+    width:26px;height:26px;
+    border-radius:50%;
+    background: conic-gradient(var(--gold-light), var(--gold), var(--evergreen));
+    display:inline-block;
+  }
+  .topbar nav a{
+    text-decoration:none;
+    font-size:0.85rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-left:28px;
+    color:var(--evergreen-soft);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .topbar nav a:hover{ color:var(--ink); border-color:var(--gold);}
+
+  .cta-pill{
+    display:inline-block;
+    background:var(--evergreen);
+    color:var(--paper) !important;
+    padding:10px 20px;
+    border-radius:999px;
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    text-decoration:none;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .cta-pill:hover{ background:var(--gold); transform:translateY(-1px);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 9vh 6vw 10vh;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-eyebrow{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:34px;height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.4rem, 5.2vw, 4.4rem);
+    line-height:1.04;
+    max-width:16ch;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--evergreen);
+    font-weight:500;
+  }
+  .hero-sub{
+    max-width:52ch;
+    margin-top:26px;
+    font-size:1.12rem;
+    color:var(--evergreen-soft);
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-wrap:wrap;
+  }
+  .hero-actions .ghost-link{
+    text-decoration:none;
+    font-size:0.92rem;
+    color:var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+
+  /* Signature: coverage horizon */
+  .horizon{
+    margin-top:8vh;
+    position:relative;
+    height:170px;
+  }
+  .horizon svg{width:100%; height:100%; display:block;}
+  .horizon-caption{
+    display:flex;
+    justify-content:space-between;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--evergreen-soft);
+    margin-top:10px;
+    opacity:0.8;
+  }
+
+  /* ---------- Section shell ---------- */
+  section.block{
+    padding: 9vh 6vw;
+    border-bottom:1px solid var(--line);
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .block-head{
+    display:grid;
+    grid-template-columns: 0.9fr 1.6fr;
+    gap:60px;
+    margin-bottom:10px;
+  }
+  .block-head .label{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    position:sticky;
+    top:100px;
+    align-self:start;
+  }
+  .block-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.6rem, 2.6vw, 2.3rem);
+    max-width:18ch;
+    color:var(--evergreen);
+  }
+  .prose{
+    grid-column:2;
+    max-width:70ch;
+    font-size:1.03rem;
+    color:#243b32;
+  }
+  .prose p + p{ margin-top:1.1em;}
+
+  @media (max-width: 760px){
+    .block-head{ grid-template-columns:1fr; gap:16px;}
+    .prose{ grid-column:1;}
+    .block-head .label{ position:static;}
+  }
+
+  /* ---------- Benefits grid ---------- */
+  .benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:14px;
+  }
+  .benefit-card{
+    background:var(--paper);
+    padding:34px;
+    transition:background .25s ease;
+  }
+  .benefit-card:hover{ background:var(--paper-deep);}
+  .benefit-card .num{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--gold);
+    letter-spacing:0.08em;
+  }
+  .benefit-card h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.18rem;
+    margin:12px 0 10px;
+    color:var(--evergreen);
+  }
+  .benefit-card p{ font-size:0.96rem; color:#2c453b;}
+
+  @media (max-width:760px){ .benefits-grid{ grid-template-columns:1fr;} }
+
+  /* ---------- Myths (ledger style) ---------- */
+  .ledger{ margin-top:14px; grid-column:2; max-width:74ch;}
+  .ledger-row{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:36px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .ledger-row:last-child{ border-bottom:1px solid var(--line);}
+  .ledger-row .myth{ color:#8a5a2b; }
+  .ledger-row .myth .tag, .ledger-row .fact .tag{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:8px;
+  }
+  .ledger-row .myth .tag{ color:#a1652f;}
+  .ledger-row .fact .tag{ color:var(--evergreen);}
+  .ledger-row .fact{ color:#243b32;}
+  @media (max-width:760px){ .ledger-row{ grid-template-columns:1fr; gap:12px;} .ledger{grid-column:1;} }
+
+  /* ---------- Tips ---------- */
+  .tips-list{ grid-column:2; max-width:70ch; margin-top:10px; counter-reset: tip;}
+  .tip{
+    display:flex;
+    gap:22px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  .tip:last-child{ border-bottom:1px solid var(--line);}
+  .tip::before{
+    counter-increment: tip;
+    content: counter(tip, decimal-leading-zero);
+    font-family:var(--mono);
+    color:var(--gold);
+    font-size:0.85rem;
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  @media (max-width:760px){ .tips-list{ grid-column:1;} }
+
+  /* ---------- Choose steps ---------- */
+  .steps{ grid-column:2; max-width:70ch; margin-top:6px; display:flex; flex-direction:column; gap:0;}
+  .step{ display:grid; grid-template-columns:120px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--line);}
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step .k{ font-family:var(--display); font-style:italic; color:var(--gold); font-size:1.05rem;}
+  .step p{ color:#243b32; font-size:0.98rem;}
+  @media (max-width:760px){ .steps{grid-column:1;} .step{grid-template-columns:1fr;} }
+
+  /* ---------- Closing / CTA banner ---------- */
+  .closing{
+    background:var(--evergreen);
+    color:var(--paper);
+    padding:11vh 6vw;
+    text-align:center;
+  }
+  .closing .label{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:20px;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.9rem, 4vw, 3rem);
+    max-width:22ch;
+    margin:0 auto 20px;
+    line-height:1.1;
+  }
+  .closing p{
+    max-width:56ch;
+    margin:0 auto 36px;
+    color:#cfe0d6;
+    font-size:1.05rem;
+  }
+  .closing .cta-pill{
+    background:var(--gold);
+    color:var(--evergreen) !important;
+    font-weight:600;
+    padding:14px 32px;
+    font-size:0.88rem;
+  }
+  .closing .cta-pill:hover{ background:var(--gold-light);}
+
+  footer{
+    padding:34px 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:0.82rem;
+    color:var(--evergreen-soft);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  footer a{ text-decoration:underline; text-decoration-color:var(--gold);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="mark"></span>Ace Hub Insurance Guide</div>
+  <nav>
+    <a href="#why">Why It Matters</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#choose">How to Choose</a>
+    <a href="#myths">Myths</a>
+  </nav>
+  <a class="cta-pill" href="https://www.acehub.in/" target="_blank" rel="noopener">Visit AceHub.in</a>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">A Guide to Financial Protection</div>
+  <h1>Life term insurance is the quiet promise <em>you make</em> to your family's future.</h1>
+  <p class="hero-sub">A fixed period. A fixed premium. A lump sum for the people who matter most, exactly when they need it. Here's a plain-language walkthrough of what term insurance is, why it matters, and how to choose the right cover.</p>
+  <div class="hero-actions">
+    <a class="cta-pill" href="https://www.acehub.in/" target="_blank" rel="noopener">Compare plans on AceHub.in</a>
+    <a class="ghost-link" href="#why">Read the guide ↓</a>
+  </div>
+
+  <div class="horizon">
+    <svg viewBox="0 0 1000 170" preserveAspectRatio="none" role="img" aria-label="Coverage timeline across a 10, 20, and 30 year term">
+      <line x1="0" y1="140" x2="1000" y2="140" stroke="var(--line)" stroke-width="1"/>
+      <path d="M0,140 L0,60 L330,60 L330,140" fill="none" stroke="var(--gold)" stroke-width="2"/>
+      <path d="M330,140 L330,40 L660,40 L660,140" fill="none" stroke="var(--evergreen)" stroke-width="2"/>
+      <path d="M660,140 L660,20 L1000,20 L1000,140" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="330" cy="60" r="4" fill="var(--gold)"/>
+      <circle cx="660" cy="40" r="4" fill="var(--evergreen)"/>
+      <circle cx="1000" cy="20" r="4" fill="var(--gold)"/>
+    </svg>
+    <div class="horizon-caption">
+      <span>10-Year Term — Lower Premium</span>
+      <span>20-Year Term — Balanced Cover</span>
+      <span>30-Year Term — Full Working Life</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="what">
+  <div class="block-head">
+    <div class="label">01 — Definition</div>
+    <h2>What is life term insurance?</h2>
+  </div>
+  <div class="prose">
+    <p>Life term insurance is one of the easiest and most affordable ways to protect your family's financial future. It provides coverage for a fixed period — typically 10, 20, or 30 years. If the policyholder passes away during that term, the insurer pays a lump sum, known as the death benefit, to the nominated beneficiary.</p>
+    <p>That payout can help cover daily living expenses, home loans, education costs, and medical bills. If the policyholder survives the term, coverage simply ends unless renewed. Unlike whole life insurance, term insurance focuses purely on protection — it doesn't build cash value — which is exactly why its premiums stay low and its purpose stays clear.</p>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="block-head">
+    <div class="label">02 — Purpose</div>
+    <h2>Why it matters for your family</h2>
+  </div>
+  <div class="prose">
+    <p>Life is unpredictable, and unexpected events can create real financial strain for a family. A term insurance policy ensures your loved ones receive support if you're no longer there to provide for them — money that can pay off debts, cover household expenses, fund a child's education, or replace lost income.</p>
+    <p>Buying a policy young usually means lower premiums, since younger applicants are generally healthier. Even if you're the sole earning member of your household, term insurance can secure your family's future without straining your monthly budget. It's a practical investment that matters most exactly when you can't be there to help.</p>
+  </div>
+</section>
+
+<section class="block" id="benefits">
+  <div class="block-head">
+    <div class="label">03 — Advantages</div>
+    <h2>Key benefits worth knowing</h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <span class="num">Benefit — 01</span>
+      <h3>Affordable premiums</h3>
+      <p>High coverage at a reasonable cost, making strong protection accessible to almost any budget.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="num">Benefit — 02</span>
+      <h3>Tax-free payout</h3>
+      <p>The death benefit is generally tax-free for beneficiaries, depending on local tax laws.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="num">Benefit — 03</span>
+      <h3>Optional riders</h3>
+      <p>Add critical illness cover, accidental death benefits, or disability protection to customize your plan.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="num">Benefit — 04</span>
+      <h3>Renewal &amp; conversion</h3>
+      <p>Many policies let you extend or upgrade coverage as your family's needs change over time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="choose">
+  <div class="block-head">
+    <div class="label">04 — Selection</div>
+    <h2>How to choose the right plan</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="k">Assess</div>
+      <p>Evaluate your family's financial needs — household expenses, loans, children's education, and future goals. Many experts recommend coverage worth several times your annual income.</p>
+    </div>
+    <div class="step">
+      <div class="k">Duration</div>
+      <p>Decide how long you need protection. A 20- or 30-year policy often covers people through their full working years.</p>
+    </div>
+    <div class="step">
+      <div class="k">Compare</div>
+      <p>Look across providers on premium cost, claim settlement record, customer service, and available features before deciding.</p>
+    </div>
+    <div class="step">
+      <div class="k">Read</div>
+      <p>Go through the policy terms carefully — exclusions and conditions matter as much as the headline cover amount.</p>
+    </div>
+    <div class="step">
+      <div class="k">Add-ons</div>
+      <p>Consider riders for extra protection against accidents or critical illness if your situation calls for it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="myths">
+  <div class="block-head">
+    <div class="label">05 — Clarity</div>
+    <h2>Common myths, corrected</h2>
+  </div>
+  <div class="ledger">
+    <div class="ledger-row">
+      <div class="myth"><span class="tag">Myth</span>Young, healthy people don't need insurance.</div>
+      <div class="fact"><span class="tag">Fact</span>Buying early usually means lower premiums and better long-term value.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="myth"><span class="tag">Myth</span>Term insurance is too expensive.</div>
+      <div class="fact"><span class="tag">Fact</span>It's actually one of the most affordable types of life insurance available.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="myth"><span class="tag">Myth</span>Workplace insurance is enough.</div>
+      <div class="fact"><span class="tag">Fact</span>Employer cover is often insufficient and usually ends when you leave the job.</div>
+    </div>
+    <div class="ledger-row">
+      <div class="myth"><span class="tag">Myth</span>Claims are difficult to process.</div>
+      <div class="fact"><span class="tag">Fact</span>Reputable insurers offer simple, transparent claims when documents are in order.</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tips">
+  <div class="block-head">
+    <div class="label">06 — Before You Buy</div>
+    <h2>Tips for buying with confidence</h2>
+  </div>
+  <div class="tips-list">
+    <div class="tip">Compare several policies before settling on one — value varies more than people expect.</div>
+    <div class="tip">Provide accurate health, occupation, and lifestyle details; incorrect information can affect future claims.</div>
+    <div class="tip">Choose a coverage amount that comfortably supports your family's financial needs, not just the minimum.</div>
+    <div class="tip">Read the fine print — exclusions, waiting periods, and claim requirements matter.</div>
+    <div class="tip">Check the insurer's financial strength, reviews, and claim settlement ratio.</div>
+    <div class="tip">Review and increase coverage as your responsibilities grow over the years.</div>
+    <div class="tip">Buying online can unlock additional discounts from some insurers.</div>
+    <div class="tip">Buy as early as possible — younger applicants generally receive lower premium rates.</div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="label">In Closing</div>
+  <h2>A confident decision today protects the years ahead.</h2>
+  <p>Life term insurance is a simple, affordable way to make sure your family stays financially steady, no matter what happens. Compare plans, choose the right coverage, and take the step while premiums are still on your side.</p>
+  <a class="cta-pill" href="https://www.acehub.in/" target="_blank" rel="noopener">Explore Plans on AceHub.in</a>
+</section>
+
+<footer>
+  <span>Guide compiled for general understanding — always read policy documents before purchase.</span>
+  <span>Visit <a href="https://www.acehub.in/" target="_blank" rel="noopener">acehub.in</a> to compare term insurance plans.</span>
+</footer>
+
+</body>
+</html>
